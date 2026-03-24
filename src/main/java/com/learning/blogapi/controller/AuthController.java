@@ -2,6 +2,7 @@ package com.learning.blogapi.controller;
 
 import com.learning.blogapi.dto.ApiResponse;
 import com.learning.blogapi.dto.AuthRequest;
+import com.learning.blogapi.dto.LoginResponse;
 import com.learning.blogapi.entity.User;
 import com.learning.blogapi.service.UserService;
 import org.springframework.http.ResponseEntity;
@@ -28,10 +29,10 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<ApiResponse<Object>> login(@RequestBody AuthRequest request) {
 
-        String msg = userService.login(request);
+        String token = userService.login(request);
 
         return ResponseEntity.ok(
-                new ApiResponse<>(200, msg, null)
+                new ApiResponse<>(200, "Login successful",new LoginResponse(token))
         );
     }
 }

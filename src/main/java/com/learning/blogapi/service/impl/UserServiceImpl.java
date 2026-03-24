@@ -4,6 +4,7 @@ import com.learning.blogapi.dto.AuthRequest;
 import com.learning.blogapi.entity.User;
 import com.learning.blogapi.exception.ApiException;
 import com.learning.blogapi.repository.UserRepository;
+import com.learning.blogapi.security.JwtService;
 import com.learning.blogapi.service.UserService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -15,10 +16,11 @@ public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-
-    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    private final JwtService jwtService;
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder , JwtService jwtService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService=jwtService;
     }
 
     @Override
@@ -44,6 +46,6 @@ public class UserServiceImpl implements UserService {
             throw new ApiException(401,"Invalid password");
         }
 
-        return "Login successful";
+        return jwtService.generateToken(user.getEmail());
     }
 }
