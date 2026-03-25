@@ -14,6 +14,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Object>> handleAll( Exception ex){
+        System.out.println(ex);
         return  ResponseEntity.status(500).body(new ApiResponse<>(500,"something went wrong",null));
     }
 }

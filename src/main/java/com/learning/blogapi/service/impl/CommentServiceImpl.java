@@ -40,7 +40,7 @@ public class CommentServiceImpl implements CommentService {
     public Comment updateComment(Long commentId, String authorEmail, CommentRequest commentRequest) {
         Comment comment = commentRepository.findById(commentId)
                 .orElseThrow(() -> new ApiException(404, "Comment not found"));
-
+        System.out.println("comment: "+comment);
         //  Ownership check
         if (!comment.getUser().getEmail().equals(authorEmail)) {
             throw new ApiException(403, "You can only edit your own comment");

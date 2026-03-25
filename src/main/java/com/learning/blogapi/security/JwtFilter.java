@@ -32,8 +32,11 @@ public class JwtFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
        try {
 
+           System.out.println("➡️ JwtFilter START");
 
-        String authHeader = request.getHeader("Authorization");
+           String authHeader = request.getHeader("Authorization");
+           System.out.println("Auth Header: " + authHeader);
+           System.out.println("Inside TRY block");
         // 1️ Check header
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
@@ -47,6 +50,8 @@ public class JwtFilter extends OncePerRequestFilter {
         String email = jwtService.extractEmail(token);
         //if not already authenticated
         if(email!=null && SecurityContextHolder.getContext().getAuthentication()==null){
+            System.out.println("Setting authentication for user: " + email);
+            System.out.println("Auth in context: " + SecurityContextHolder.getContext().getAuthentication());
             User user=userRepository.findByEmail(email).orElse(null);
 
             if(user!=null && jwtService.isValidToken(token,user.getEmail())){
@@ -58,6 +63,9 @@ public class JwtFilter extends OncePerRequestFilter {
                 authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 //set authentication
                 SecurityContextHolder.getContext().setAuthentication(authToken);
+                // 🔥 PRINT HERE
+                System.out.println("✅ Auth SET: " + SecurityContextHolder.getContext().getAuthentication());
+
             }
         }
         filterChain.doFilter(request,response);
