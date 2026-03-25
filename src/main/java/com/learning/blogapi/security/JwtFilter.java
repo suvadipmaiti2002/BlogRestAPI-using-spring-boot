@@ -70,6 +70,7 @@ public class JwtFilter extends OncePerRequestFilter {
            ObjectMapper mapper=new ObjectMapper();
            ApiResponse<Object> res= new ApiResponse<>(401,"Token expired",null);
             response.getWriter().write(mapper.writeValueAsString(res));
+            return;
        }catch (Exception ex){
 //           response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
 //           response.setContentType("application/json");
@@ -80,6 +81,7 @@ public class JwtFilter extends OncePerRequestFilter {
            ObjectMapper mapper=new ObjectMapper();
            ApiResponse<Object> res= new ApiResponse<>(401,"Invalid token",null);
            response.getWriter().write(mapper.writeValueAsString(res));
+           return;
        }
     }
 }
