@@ -26,6 +26,7 @@ public class SecurityConfig {
                                 .requestMatchers("/auth/**").permitAll()
 
                                 .requestMatchers(HttpMethod.GET, "/blogs/**").permitAll()
+                                .requestMatchers(HttpMethod.GET, "/comments/**").permitAll()
 
                                 .anyRequest().authenticated()
                 )

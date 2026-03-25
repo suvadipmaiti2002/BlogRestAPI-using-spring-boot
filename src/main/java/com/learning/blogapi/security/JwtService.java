@@ -18,7 +18,7 @@ public class JwtService {
                 .builder()
                 .setSubject(email)
                 .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis()+1000*60*5))
+                .setExpiration(new Date(System.currentTimeMillis()+1000*60*30))
                 .signWith(getSignKey())
                 .compact();
 
