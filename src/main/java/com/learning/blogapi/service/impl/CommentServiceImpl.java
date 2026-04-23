@@ -5,6 +5,7 @@ import com.learning.blogapi.entity.Blog;
 import com.learning.blogapi.entity.Comment;
 import com.learning.blogapi.entity.User;
 import com.learning.blogapi.exception.ApiException;
+import com.learning.blogapi.model.Role;
 import com.learning.blogapi.repository.BlogRepository;
 import com.learning.blogapi.repository.CommentRepository;
 import com.learning.blogapi.repository.UserRepository;
@@ -58,8 +59,8 @@ public class CommentServiceImpl implements CommentService {
                 .orElseThrow(() -> new ApiException(404, "Comment not found"));
 
         //  Ownership check
-        if (!comment.getUser().getEmail().equals(authorEmail)) {
-            throw new ApiException(403, "You can only delete your own comment");
+        if (comment.getUser().getRole()!= Role.ADMIN || !comment.getUser().getEmail().equals(authorEmail)) {
+            throw new ApiException(403, "You can only delete this comment");
         }
 
         commentRepository.delete(comment);

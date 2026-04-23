@@ -1,5 +1,6 @@
 package com.learning.blogapi.entity;
 
+import com.learning.blogapi.model.Role;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -15,4 +16,6 @@ public class User {
     private Long id;
     private String email;
     private String password;
+    @Enumerated(EnumType.STRING)
+    private Role role;
 }

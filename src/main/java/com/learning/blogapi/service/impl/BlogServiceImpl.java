@@ -4,6 +4,7 @@ import com.learning.blogapi.dto.BlogRequest;
 import com.learning.blogapi.entity.Blog;
 import com.learning.blogapi.entity.User;
 import com.learning.blogapi.exception.ApiException;
+import com.learning.blogapi.model.Role;
 import com.learning.blogapi.repository.BlogRepository;
 import com.learning.blogapi.repository.UserRepository;
 import com.learning.blogapi.service.BlogService;
@@ -50,7 +51,7 @@ public class BlogServiceImpl implements BlogService {
                 .orElseThrow(() -> new ApiException(404, "Blog not found"));
 
         // Ownership check
-        if (!blog.getAuthor().getEmail().equals(email)) {
+        if (blog.getAuthor().getRole()!= Role.ADMIN || !blog.getAuthor().getEmail().equals(email)) {
             throw new ApiException(403, "You are not allowed to delete this blog");
         }
 

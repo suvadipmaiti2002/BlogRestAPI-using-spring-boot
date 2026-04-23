@@ -3,6 +3,7 @@ package com.learning.blogapi.service.impl;
 import com.learning.blogapi.dto.AuthRequest;
 import com.learning.blogapi.entity.User;
 import com.learning.blogapi.exception.ApiException;
+import com.learning.blogapi.model.Role;
 import com.learning.blogapi.repository.UserRepository;
 import com.learning.blogapi.security.JwtService;
 import com.learning.blogapi.service.UserService;
@@ -33,7 +34,8 @@ public class UserServiceImpl implements UserService {
         User user=new User();
         user.setEmail(request.getEmail());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
-
+        //Set default role user
+        user.setRole(Role.USER);
         return userRepository.save(user);
     }
 
@@ -46,6 +48,6 @@ public class UserServiceImpl implements UserService {
             throw new ApiException(401,"Invalid password");
         }
 
-        return jwtService.generateToken(user.getEmail());
+        return jwtService.generateToken(user.getEmail(),user.getRole());
     }
 }
